@@ -1,21 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Weather App</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main class="app">
+    <h1>🌤️ Weather App</h1>
 
-    <div class="box">
-        <h1>🌤️ Weather App</h1>
+    <form id="search-form" class="search">
+      <input type="text" id="city-input" placeholder="Enter city name" autocomplete="off" required>
+      <button type="submit">Search</button>
+    </form>
 
-        <input type="text" id="cityInput" placeholder="Enter city name">
-        <button onclick="checkWeather()">Check</button>
+    <p id="message" class="message"></p>
 
-        <h2 id="cityName">lahore</h2>
-        <p id="temp">Temperature: 20.1°C</p>
-    </div>
+    <section id="weather-card" class="card hidden">
+      <h2 id="city-name"></h2>
+      <p id="weather-icon" class="icon"></p>
+      <p id="temperature" class="temp"></p>
+      <p id="description" class="desc"></p>
 
-    <script src="script.js"></script>
+      <div class="details">
+        <div><span>Humidity</span><strong id="humidity"></strong></div>
+        <div><span>Wind</span><strong id="wind"></strong></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
