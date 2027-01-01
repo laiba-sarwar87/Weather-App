@@ -17,13 +17,13 @@
       </div>
       <div class="header-actions">
         <button id="themeToggle" class="unit-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">Light</button>
-        <button id="unitToggle" class="unit-toggle" type="button" aria-label="Switch temperature unit">°F</button>
+        <button id="unitToggle" class="unit-toggle" type="button" aria-label="Switch temperature unit" aria-pressed="false">°F</button>
       </div>
     </header>
 
     <form id="searchForm" class="search" role="search">
       <label class="sr-only" for="cityInput">City name</label>
-      <input id="cityInput" type="search" placeholder="Search a city, e.g. Lahore" autocomplete="off" required />
+      <input id="cityInput" type="search" aria-describedby="status" placeholder="Search a city, e.g. Lahore" autocomplete="off" required />
       <button type="submit">Search</button>
     </form>
 

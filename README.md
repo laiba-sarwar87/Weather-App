@@ -14,6 +14,7 @@ A live weather app built with HTML, CSS and vanilla JavaScript. Search any city 
 - Light / dark theme toggle that remembers the selected theme
 - Loading and error messages, including “city not found”
 - Responsive glass-style interface for mobile and desktop
+- Keyboard focus styles, screen-reader status updates and reduced-motion support
 - Quick shortcuts for Lahore, Karachi, Islamabad and Faisalabad
 - Remembers the last searched city in the browser
 - Lahore weather loads by default on the first visit

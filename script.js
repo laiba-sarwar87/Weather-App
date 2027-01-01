@@ -188,6 +188,7 @@ applyTheme(localStorage.getItem("weatherAppTheme") || "dark");
 unitToggle.addEventListener("click", () => {
   unit = unit === "celsius" ? "fahrenheit" : "celsius";
   unitToggle.textContent = unit === "celsius" ? "°F" : "°C";
+  unitToggle.setAttribute("aria-pressed", String(unit === "fahrenheit"));
   if (lastWeather) renderWeather(lastWeather.place, lastWeather.weather);
 });
 

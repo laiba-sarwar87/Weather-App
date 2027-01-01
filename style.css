@@ -200,3 +200,19 @@ body.light .quick-cities button {
 
 body.light footer a { color: #0f4c81; }
 body.light .status.error { color: #a61b1b; }
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  button:hover { transform: none; }
+}
