@@ -122,6 +122,13 @@ async function loadWeather(cityName) {
   }
 }
 
+document.querySelectorAll("[data-city]").forEach((button) => {
+  button.addEventListener("click", () => {
+    cityInput.value = button.dataset.city;
+    loadWeather(button.dataset.city);
+  });
+});
+
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const cityName = cityInput.value.trim();
