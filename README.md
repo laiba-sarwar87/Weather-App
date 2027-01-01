@@ -11,7 +11,9 @@ A live weather app built with HTML, CSS and vanilla JavaScript. Search any city 
 - Celsius / Fahrenheit toggle
 - Loading and error messages, including “city not found”
 - Responsive glass-style interface for mobile and desktop
-- Lahore weather loads by default
+- Quick shortcuts for Lahore, Karachi, Islamabad and Faisalabad
+- Remembers the last searched city in the browser
+- Lahore weather loads by default on the first visit
 
 ## How It Works
 
@@ -47,6 +49,8 @@ Weather-App/
 ├── index.html
 ├── style.css
 ├── script.js
+├── favicon.svg
+├── LICENSE
 └── README.md
 ```
 
@@ -58,6 +62,10 @@ cd Weather-App
 ```
 
 Then open `index.html` in a web browser. An internet connection is required for live weather data.
+
+## License
+
+This project is available under the [MIT License](LICENSE).
 
 ## Data Source
 
