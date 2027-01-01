@@ -11,6 +11,7 @@ A live weather app built with HTML, CSS and vanilla JavaScript. Search any city 
 - Next 6 hours forecast with temperature and rain probability
 - 5-day forecast with daily high and low temperatures
 - Celsius / Fahrenheit toggle
+- Light / dark theme toggle that remembers the selected theme
 - Loading and error messages, including “city not found”
 - Responsive glass-style interface for mobile and desktop
 - Quick shortcuts for Lahore, Karachi, Islamabad and Faisalabad

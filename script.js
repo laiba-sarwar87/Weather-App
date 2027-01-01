@@ -12,6 +12,7 @@ const forecastBox = document.getElementById("forecast");
 const hourlySection = document.getElementById("hourlySection");
 const hourlyBox = document.getElementById("hourly");
 const unitToggle = document.getElementById("unitToggle");
+const themeToggle = document.getElementById("themeToggle");
 
 let unit = "celsius";
 let lastWeather = null;
@@ -168,6 +169,21 @@ searchForm.addEventListener("submit", (event) => {
   const cityName = cityInput.value.trim();
   if (cityName) loadWeather(cityName);
 });
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.body.classList.toggle("light", isLight);
+  themeToggle.textContent = isLight ? "Dark" : "Light";
+  themeToggle.setAttribute("aria-pressed", String(isLight));
+  themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+  localStorage.setItem("weatherAppTheme", theme);
+}
+
+themeToggle.addEventListener("click", () => {
+  applyTheme(document.body.classList.contains("light") ? "dark" : "light");
+});
+
+applyTheme(localStorage.getItem("weatherAppTheme") || "dark");
 
 unitToggle.addEventListener("click", () => {
   unit = unit === "celsius" ? "fahrenheit" : "celsius";
