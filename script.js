@@ -34,6 +34,15 @@ function showTemperature(celsius) {
   return `${Math.round(value)}°${unit === "celsius" ? "C" : "F"}`;
 }
 
+function showTime(isoTime) {
+  if (!isoTime) return "--";
+  const [hourText, minute] = isoTime.slice(11, 16).split(":");
+  const hour = Number(hourText);
+  const suffix = hour >= 12 ? "PM" : "AM";
+  const hour12 = hour % 12 || 12;
+  return `${hour12}:${minute} ${suffix}`;
+}
+
 function showWind(kmPerHour) {
   return unit === "celsius"
     ? `${Math.round(kmPerHour)} km/h`
@@ -64,7 +73,7 @@ async function fetchWeather(place) {
     longitude: place.longitude,
     current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
     hourly: "temperature_2m,weather_code,precipitation_probability",
-    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset",
     forecast_days: "5",
     timezone: "auto",
   });
@@ -87,6 +96,9 @@ function renderWeather(place, weather) {
   document.getElementById("feelsLike").textContent = showTemperature(current.apparent_temperature);
   document.getElementById("humidity").textContent = `${Math.round(current.relative_humidity_2m)}%`;
   document.getElementById("wind").textContent = showWind(current.wind_speed_10m);
+
+  document.getElementById("sunrise").textContent = showTime(weather.daily.sunrise[0]);
+  document.getElementById("sunset").textContent = showTime(weather.daily.sunset[0]);
 
   const rainToday = weather.daily.precipitation_probability_max[0];
   document.getElementById("rainChance").textContent =
