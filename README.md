@@ -7,6 +7,7 @@ A live weather app built with HTML, CSS and vanilla JavaScript. Search any city 
 - Search weather by city name
 - Live temperature, feels-like temperature, humidity and wind speed
 - Rain probability for today
+- Next 6 hours forecast with temperature and rain probability
 - 5-day forecast with daily high and low temperatures
 - Celsius / Fahrenheit toggle
 - Loading and error messages, including “city not found”

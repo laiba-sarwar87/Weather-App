@@ -9,6 +9,8 @@ const statusText = document.getElementById("status");
 const weatherCard = document.getElementById("weatherCard");
 const forecastSection = document.getElementById("forecastSection");
 const forecastBox = document.getElementById("forecast");
+const hourlySection = document.getElementById("hourlySection");
+const hourlyBox = document.getElementById("hourly");
 const unitToggle = document.getElementById("unitToggle");
 
 let unit = "celsius";
@@ -61,6 +63,7 @@ async function fetchWeather(place) {
     latitude: place.latitude,
     longitude: place.longitude,
     current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
+    hourly: "temperature_2m,weather_code,precipitation_probability",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
     forecast_days: "5",
     timezone: "auto",
@@ -101,7 +104,25 @@ function renderWeather(place, weather) {
       </article>`;
   }).join("");
 
+  const currentHour = current.time.slice(0, 13);
+  let startIndex = weather.hourly.time.findIndex((time) => time.slice(0, 13) === currentHour);
+  if (startIndex < 0) startIndex = 0;
+
+  hourlyBox.innerHTML = weather.hourly.time.slice(startIndex, startIndex + 6).map((time, offset) => {
+    const index = startIndex + offset;
+    const hourlyCondition = describeWeather(weather.hourly.weather_code[index]);
+    const rain = weather.hourly.precipitation_probability[index];
+    return `
+      <article>
+        <span class="time">${offset === 0 ? "Now" : time.slice(11, 16)}</span>
+        <div class="icon" aria-hidden="true">${hourlyCondition.icon}</div>
+        <strong>${showTemperature(weather.hourly.temperature_2m[index])}</strong>
+        <small>${rain === null || rain === undefined ? hourlyCondition.text : `${Math.round(rain)}% rain`}</small>
+      </article>`;
+  }).join("");
+
   weatherCard.hidden = false;
+  hourlySection.hidden = false;
   forecastSection.hidden = false;
   statusText.textContent = `Updated for ${place.name}.`;
   statusText.classList.remove("error");
