@@ -115,6 +115,7 @@ async function loadWeather(cityName) {
     const place = await findCity(cityName);
     const weather = await fetchWeather(place);
     lastWeather = { place, weather };
+    localStorage.setItem("weatherAppLastCity", place.name);
     renderWeather(place, weather);
   } catch (error) {
     statusText.textContent = error.message || "Something went wrong. Please try again.";
@@ -141,5 +142,7 @@ unitToggle.addEventListener("click", () => {
   if (lastWeather) renderWeather(lastWeather.place, lastWeather.weather);
 });
 
-// Show Lahore first, so the app is useful as soon as it opens.
-loadWeather("Lahore");
+// Show the last searched city first. On the first visit, show Lahore.
+const lastCity = localStorage.getItem("weatherAppLastCity") || "Lahore";
+cityInput.value = lastCity;
+loadWeather(lastCity);
